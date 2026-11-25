@@ -248,3 +248,39 @@ button.nav-request{cursor:pointer}
 .introjs-progress{background:var(--hairline);border-radius:6px}
 .introjs-progressbar{background:var(--primary)}
 .introjs-fixedTooltip{z-index:2147483000}
+
+/* ---- custom dropdown (from the design file) ---- */
+/* ==== DROPDOWN (custom listbox, replaces native select popup) ==== */
+.ds-dd{position:relative}
+.ds-dd-btn{width:100%;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px 0 20px;font-family:var(--font);font-size:16px;color:var(--ink);background:var(--canvas-deep);border:1.5px solid var(--hairline-strong);border-radius:var(--radius-md);text-align:left;cursor:pointer;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
+.ds-dd-btn:hover{border-color:var(--primary)}
+.ds-dd-btn:focus-visible,.ds-dd.open .ds-dd-btn{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.ds-dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-dd-btn .ds-dd-ch{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--ink);box-shadow:var(--e-sm);flex-shrink:0;transition:transform var(--dur-fast) var(--ease-out),color var(--dur-fast)}
+.ds-dd-ch svg{width:16px;height:16px}
+.ds-dd.open .ds-dd-ch{transform:rotate(180deg);color:var(--primary)}
+.ds-dd-btn.is-error{border-color:var(--error)}
+.ds-dd-btn.is-success{border-color:var(--success)}
+.ds-dd-btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.ds-dd-list{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:60;max-height:264px;overflow-y:auto;margin:0;padding:8px;list-style:none;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-md);box-shadow:var(--e-lg);visibility:hidden;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;transition:opacity var(--dur-fast),transform var(--dur-fast) var(--ease-out),visibility 0s linear var(--dur-fast)}
+.ds-dd.open .ds-dd-list{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.ds-dd.up .ds-dd-list{top:auto;bottom:calc(100% + 8px);transform-origin:bottom}
+.ds-dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:600;color:var(--body-c);cursor:pointer;transition:background var(--dur-fast),color var(--dur-fast)}
+.ds-dd-list li.active{background:var(--primary-soft);color:var(--ink)}
+.ds-dd-list li[aria-selected="true"]{color:var(--ink);font-weight:700}
+.ds-dd-list li svg{width:18px;height:18px;color:var(--primary);flex-shrink:0;opacity:0}
+.ds-dd-list li[aria-selected="true"] svg{opacity:1}
+.ds-dd-list li[aria-disabled="true"]{opacity:.4;cursor:not-allowed}
+.ds-dd-list li small{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+.ds-dd-list::-webkit-scrollbar{width:8px}
+/* compact size for toolbars and dialogs (added) */
+.ds-dd.sm{display:inline-block;min-width:120px;vertical-align:middle}
+.ds-dd.sm.block{display:block}
+.ds-dd.sm .ds-dd-btn{height:36px;padding:0 5px 0 14px;font-size:14px;font-weight:600;border-radius:var(--radius-sm);background:var(--field)}
+.ds-dd.sm .ds-dd-ch{width:26px;height:26px;border-radius:9px}
+.ds-dd.sm .ds-dd-ch svg{width:14px;height:14px}
+.ds-dd.sm .ds-dd-list{right:auto;min-width:100%;width:max-content;max-width:300px;padding:6px}
+.ds-dd.sm .ds-dd-list li{min-height:38px;font-size:14px}
+.ds-dd.open{z-index:70}
+
+.sprite-hide{position:absolute}

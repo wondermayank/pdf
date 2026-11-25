@@ -1,15 +1,21 @@
-# PDF Editor by WonderMayank
+# PDF Editor – pdf.wondermayank.in
 
-Free PDF editor that runs in the browser. Edit text, sign, highlight, fill forms, reorder, merge, split, compress and convert PDFs. Files never leave the device.
+Static, client-side site. Files never leave the visitor's browser.
 
-Live at https://pdf.wondermayank.in
+## Upload
+Upload everything in this folder to the root of pdf.wondermayank.in (replace old files).
+Delete the old `icon.png` and the empty `download` file if they exist on the server.
 
-## Files
-- `index.html` page markup: header, editor, footer, modals
-- `wm-theme.css` design tokens, header, footer, loader, Intro.js theme
-- `styles.css` editor UI
-- `wm-shell.js` theme toggle, mobile menu, header scroll, guided tour (Intro.js)
-- `app.js`, `io.js`, `pdfbuild.js`, `icons.js` editor logic and SVG icon set
-- `favicon.svg` logo (replace with your own)
+## Structure
+- 14 pages, one per tool: index, sign-pdf, merge-pdf, split-pdf, compress-pdf, protect-pdf, unlock-pdf, add-page-numbers, watermark-pdf, crop-pdf, resize-pdf, jpg-to-pdf, pdf-to-jpg, pdf-to-text (.html)
+- sitemap.xml, robots.txt
+- CSS: wm-theme.css (site design), styles.css (editor)
+- JS: wm-init.js, wm-shell.js, wm-dropdown.js, app.js, io.js, pdfbuild.js, pdftools.js, icons.js
+- vendor/libs: pdf.js, pdf-lib, fontkit, fonts, cmaps
 
-Intro.js 7.2.0 loads from cdnjs.
+## Editing pages
+Pages are generated. Edit the sources in `src/` (layout.html, partials/, pages.json) and run `node build.mjs`; it rewrites the HTML, sitemap and robots into `../upload`.
+
+## To do on your side
+- Replace favicon.svg with your logo.
+- Add your own analytics at the placeholder comment in the layout.

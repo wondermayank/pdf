@@ -2,8 +2,10 @@
 import * as pdfjsLib from './pdf.min.js?v=4';
 import { hydrateIcons, iconSvg } from './icons.js?v=4';
 import * as io from './io.js?v=4';
+import * as tools from './pdftools.js?v=1';
 import { buildPdf, imagesToPdf, blankPdf, rasterizePdf, optimizePdf, canEdit, BASELINE, LINE_H } from './pdfbuild.js?v=4';
 
+const BASE_TITLE = document.title;   // each page keeps its own title
 pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.min.js?v=3', import.meta.url).href;
 // On the web build, binary font/cmap data ships as base64 .txt files (hosts only serve known file types).
 function b64ToBytes(t) { const bin = atob(t.trim()); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
@@ -97,12 +99,12 @@ function ask({ title, message = '', input = null, ok = 'OK', cancel = 'Cancel', 
   return new Promise((resolve) => {
     const m = document.createElement('div');
     m.className = 'modal';
-    m.innerHTML = `<div class="modal-card small"><div class="modal-head"><h2></h2></div><p class="muted" style="margin:0"></p>
-      ${input ? `<input class="ask-in" style="height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px" />` : ''}
-      <div class="modal-foot"><span></span><div style="display:flex;gap:8px"><button class="btn c">${cancel}</button><button class="btn primary o">${ok}</button></div></div></div>`;
+    m.innerHTML = `<div class="modal-card small"><div class="modal-head"><h2></h2></div><p class="muted ask-msg"></p>
+      ${input ? `<input class="ask-in" />` : ''}
+      <div class="modal-foot"><span></span><div class="modal-btns"><button class="btn c">${cancel}</button><button class="btn primary o">${ok}</button></div></div></div>`;
     $('h2', m).textContent = title;
     $('p', m).textContent = message;
-    if (danger) $('.o', m).style.background = 'var(--red)';
+    if (danger) $('.o', m).classList.add('danger-fill');
     const inp = $('.ask-in', m);
     if (inp) { inp.type = input.type || 'text'; inp.placeholder = input.placeholder || ''; inp.value = input.value || ''; }
     const close = (v) => { m.remove(); resolve(v); };
@@ -175,20 +177,29 @@ function getText(srcId, idx) {
 
 async function loadSource(entry) {
   const task = pdfjsLib.getDocument({ ...PDFJS_OPTS, data: entry.bytes.slice() });
+  let usedPw = '', prompted = false;
   task.onPassword = async (update, reason) => {
+    prompted = true;
     const pw = await ask({
       title: 'Password required',
       message: reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD ? 'That password was wrong. Try again.' : `“${entry.name}” is password-protected.`,
       input: { type: 'password', placeholder: 'Password' }, ok: 'Unlock',
     });
-    if (pw == null) task.destroy(); else update(pw);
+    if (pw == null) task.destroy(); else { usedPw = pw; update(pw); }
   };
   const pdf = await task.promise;
   const id = uid('s');
-  const editable = await canEdit(entry.bytes);
+  let bytes = entry.bytes;
+  let editable = await canEdit(bytes);
+  let wasProtected = prompted;
+  if (!editable) {
+    // password-protected or permission-locked: strip the protection so text edits keep working
+    const dec = await tools.decryptPdf(bytes, usedPw);
+    if (dec) { bytes = dec; editable = await canEdit(bytes); wasProtected = true; }
+  }
   let hasForm = false;
   try { const fo = await pdf.getFieldObjects(); hasForm = !!fo && Object.keys(fo).length > 0; } catch { /* no form */ }
-  const src = { id, name: entry.name, bytes: entry.bytes, pdf, raster: !editable, hasForm };
+  const src = { id, name: entry.name, bytes, pdf, raster: !editable, hasForm, wasProtected };
   S.sources.set(id, src);
   const pages = [];
   for (let i = 0; i < pdf.numPages; i++) {
@@ -1528,16 +1539,244 @@ function updateButtons() {
   $('[data-action=undo]').disabled = !S.undo.length;
   $('[data-action=redo]').disabled = !S.redo.length;
   $$('[data-needs-doc]').forEach((b) => (b.disabled = !has));
-  document.title = (S.dirty ? '• ' : '') + (S.docName ? S.docName + ' — ' : '') + 'PDF Editor | WonderMayank';
+  document.body.classList.toggle('has-doc', has);
+  document.title = (S.dirty ? '• ' : '') + (S.docName ? S.docName + ' — ' : '') + BASE_TITLE;
 }
 function updateStatus() {
   $('#docName').textContent = S.pages.length ? `${S.docName}${S.dirty ? ' (unsaved changes)' : ''}` : 'No file open';
   $('#pageInfo').textContent = S.pages.length ? `Page ${S.current + 1} of ${S.pages.length}` : '';
 }
 
+// ============================================================ form dialog (used by the PDF tools)
+/** fields: [{id,label,type,value,options,min,max,step,hint,half,showIf,accept,placeholder}] -> values or null */
+function formDialog({ title, intro = '', fields, ok = 'Apply', validate = null }) {
+  return new Promise((resolve) => {
+    const m = document.createElement('div');
+    m.className = 'modal';
+    m.innerHTML = `<div class="modal-card small fd-card" role="dialog" aria-modal="true"><div class="modal-head"><h2></h2><button class="icon-btn fd-x" aria-label="Close">${iconSvg('close')}</button></div>
+      <p class="muted fd-intro"></p><div class="fd-grid"></div><p class="fd-err" role="alert"></p>
+      <div class="modal-foot"><span></span><div class="modal-btns"><button class="btn fd-c">Cancel</button><button class="btn primary fd-o"></button></div></div></div>`;
+    $('h2', m).textContent = title;
+    const intr = $('.fd-intro', m); if (intro) intr.textContent = intro; else intr.remove();
+    $('.fd-o', m).textContent = ok;
+    const grid = $('.fd-grid', m);
+    const ctl = {}, wrap = {};
+    for (const f of fields) {
+      const w = document.createElement('div'); w.className = 'fd' + (f.half ? ' half' : '');
+      let c;
+      if (f.type === 'select') {
+        c = document.createElement('select');
+        f.options.forEach(([v, l]) => { const o = document.createElement('option'); o.value = v; o.textContent = l; c.appendChild(o); });
+        c.value = f.value ?? f.options[0][0];
+      } else {
+        c = document.createElement('input'); c.type = f.type || 'text';
+        if (f.type === 'checkbox') c.checked = !!f.value; else if (f.value != null) c.value = f.value;
+        for (const k of ['min', 'max', 'step', 'accept', 'placeholder']) if (f[k] != null) c.setAttribute(k, f[k]);
+        if (f.type === 'password') c.autocomplete = 'new-password';
+      }
+      c.id = 'fd-' + f.id;
+      if (f.type === 'checkbox') {
+        const l = document.createElement('label'); l.className = 'check'; l.appendChild(c); l.appendChild(document.createTextNode(f.label)); w.appendChild(l);
+      } else {
+        const l = document.createElement('label'); l.className = 'fd-l'; l.htmlFor = c.id; l.textContent = f.label; w.appendChild(l); w.appendChild(c);
+      }
+      if (f.type === 'range') { const o = document.createElement('output'); o.className = 'fd-out'; const up = () => { o.textContent = c.value + (f.unit || ''); }; c.addEventListener('input', up); up(); w.appendChild(o); }
+      if (f.hint) { const h = document.createElement('small'); h.className = 'muted fd-hint'; h.textContent = f.hint; w.appendChild(h); }
+      grid.appendChild(w); ctl[f.id] = c; wrap[f.id] = w;
+    }
+    const vals = () => {
+      const v = {};
+      for (const f of fields) {
+        const c = ctl[f.id];
+        v[f.id] = f.type === 'checkbox' ? c.checked : f.type === 'number' || f.type === 'range' ? (c.value === '' ? null : +c.value) : f.type === 'file' ? (c.files[0] || null) : c.value;
+      }
+      return v;
+    };
+    const refresh = () => { const v = vals(); for (const f of fields) if (f.showIf) wrap[f.id].hidden = !f.showIf(v); };
+    m.addEventListener('input', refresh); m.addEventListener('change', refresh);
+    document.body.appendChild(m);
+    if (window.wmDropdown) window.wmDropdown(m, true);
+    refresh();
+    const first = m.querySelector('input:not([type=checkbox]),select'); if (first) first.focus();
+    const close = (v) => { m.remove(); resolve(v); };
+    const go = async () => {
+      const v = vals();
+      for (const f of fields) if (f.type === 'file' && v[f.id]) {
+        const file = v[f.id];
+        v[f.id] = { name: file.name, type: /png/i.test(file.type) ? 'png' : 'jpg', bytes: new Uint8Array(await file.arrayBuffer()) };
+      }
+      const err = validate ? validate(v) : '';
+      if (err) { $('.fd-err', m).textContent = err; return; }
+      close(v);
+    };
+    $('.fd-c', m).onclick = () => close(null);
+    $('.fd-x', m).onclick = () => close(null);
+    $('.fd-o', m).onclick = go;
+    m.addEventListener('mousedown', (e) => { if (e.target === m) close(null); });
+    m.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close(null);
+      else if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'file') { e.preventDefault(); go(); }
+    });
+  });
+}
+
+// ============================================================ PDF tools: protect, unlock, numbers, watermark, crop, size
+const MM = 72 / 25.4;
+const selectedIdx = () => S.pages.map((p, i) => (S.sel.has(p.uid) ? i : -1)).filter((i) => i >= 0);
+const scopeField = () => (selectedIdx().length
+  ? [{ id: 'scope', label: 'Apply to', type: 'select', options: [['all', `All pages (${S.pages.length})`], ['sel', `Selected pages only (${selectedIdx().length})`]] }]
+  : []);
+const scopeOf = (v) => (v.scope === 'sel' ? selectedIdx() : null);
+
+async function runTool(busyText, suffix, doneMsg, work) {
+  if (!S.pages.length) { toast('Open a PDF first.', { err: true }); return; }
+  busy(busyText);
+  try {
+    const bytes = await build();
+    const out = await work(bytes);
+    busy(false);
+    const res = await io.saveFile(`${baseName()}-${suffix}.pdf`, out);
+    if (res) toast(doneMsg, { ms: 6000 });
+  } catch (e) { console.error(e); toast(e.message || 'That did not work.', { err: true }); } finally { busy(false); }
+}
+
+async function protectFlow() {
+  if (!S.pages.length) return;
+  const v = await formDialog({
+    title: 'Password protect', ok: 'Lock and save',
+    intro: 'Locks the PDF with AES-256 encryption. Anyone opening it will need the password. Your original stays unchanged.',
+    fields: [
+      { id: 'pw', label: 'Password to open', type: 'password' },
+      { id: 'pw2', label: 'Repeat password', type: 'password' },
+      { id: 'owner', label: 'Owner password (optional)', type: 'password', hint: 'Needed to change the options below. Leave empty to make one up and forget it.' },
+      { id: 'print', label: 'Allow printing', type: 'checkbox', value: true },
+      { id: 'copy', label: 'Allow copying text', type: 'checkbox', value: true },
+      { id: 'edit', label: 'Allow editing', type: 'checkbox', value: true },
+    ],
+    validate: (x) => (!x.pw ? 'Type a password.' : x.pw !== x.pw2 ? 'The two passwords do not match.' : ''),
+  });
+  if (!v) return;
+  await runTool('Locking PDF…', 'protected', 'Saved a password-protected copy. Keep the password safe, it cannot be recovered.',
+    (b) => tools.protectPdf(b, { userPassword: v.pw, ownerPassword: v.owner, allowPrint: v.print, allowCopy: v.copy, allowEdit: v.edit }));
+}
+
+async function unlockFlow() {
+  const f = await io.pickPdfs(false);
+  if (!f.length) return;
+  await openEntries(f);
+  setMode('edit');
+  const src = [...S.sources.values()].pop();
+  if (!src) return;
+  if (src.raster) toast('Opened, but this file uses a protection type we cannot fully remove, so pages were turned into images.', { err: true, ms: 9000 });
+  else if (src.wasProtected) { S.dirty = true; updateButtons(); updateStatus(); toast('Password and restrictions removed. Press Save PDF to download the unlocked copy.', { ms: 8000 }); }
+  else toast('That PDF had no password. It is open and ready to edit.');
+}
+
+async function pageNumbersFlow() {
+  if (!S.pages.length) return;
+  const v = await formDialog({
+    title: 'Add page numbers', ok: 'Add and save',
+    fields: [
+      { id: 'format', label: 'Style', type: 'select', options: [['n', '1, 2, 3'], ['page-n', 'Page 1'], ['n-of-t', '1 / 10'], ['page-n-of-t', 'Page 1 of 10']] },
+      { id: 'position', label: 'Position', type: 'select', value: 'bottom-center', options: [['bottom-center', 'Bottom centre'], ['bottom-right', 'Bottom right'], ['bottom-left', 'Bottom left'], ['top-center', 'Top centre'], ['top-right', 'Top right'], ['top-left', 'Top left']] },
+      { id: 'size', label: 'Text size', type: 'number', value: 11, min: 6, max: 48, half: true },
+      { id: 'color', label: 'Colour', type: 'color', value: '#222222', half: true },
+      { id: 'start', label: 'First number', type: 'number', value: 1, min: 0, max: 9999, half: true },
+      { id: 'firstPage', label: 'Start on page', type: 'number', value: 1, min: 1, max: S.pages.length, half: true },
+    ],
+    validate: (x) => (x.size == null || x.start == null || x.firstPage == null ? 'Fill in every number.' : ''),
+  });
+  if (!v) return;
+  await runTool('Adding page numbers…', 'numbered', 'Page numbers added and saved.', (b) => tools.addPageNumbers(b, v));
+}
+
+async function watermarkFlow() {
+  if (!S.pages.length) return;
+  const v = await formDialog({
+    title: 'Add watermark', ok: 'Add and save',
+    fields: [
+      { id: 'kind', label: 'Watermark type', type: 'select', options: [['text', 'Text'], ['image', 'Image (PNG or JPG)']] },
+      { id: 'text', label: 'Text', type: 'text', value: 'CONFIDENTIAL', showIf: (x) => x.kind === 'text' },
+      { id: 'image', label: 'Image file', type: 'file', accept: 'image/png,image/jpeg', showIf: (x) => x.kind === 'image' },
+      { id: 'layout', label: 'Layout', type: 'select', options: [['center', 'One in the middle'], ['tile', 'Repeated all over']], half: true },
+      { id: 'angle', label: 'Angle', type: 'number', value: 45, min: -180, max: 180, half: true },
+      { id: 'size', label: 'Text size', type: 'number', value: 64, min: 8, max: 300, half: true, showIf: (x) => x.kind === 'text' },
+      { id: 'color', label: 'Colour', type: 'color', value: '#888888', half: true, showIf: (x) => x.kind === 'text' },
+      { id: 'opacity', label: 'Opacity', type: 'range', value: 20, min: 5, max: 100, step: 5, unit: '%' },
+      ...scopeField(),
+    ],
+    validate: (x) => (x.kind === 'text' && !x.text.trim() ? 'Type the watermark text.' : x.kind === 'image' && !x.image ? 'Choose an image.' : ''),
+  });
+  if (!v) return;
+  await runTool('Adding watermark…', 'watermarked', 'Watermark added and saved.', (b) => tools.addWatermark(b, {
+    text: v.kind === 'text' ? v.text.trim() : '', image: v.kind === 'image' ? v.image : null,
+    size: v.size || 64, opacity: (v.opacity || 20) / 100, angle: v.angle ?? 45, color: v.color, layout: v.layout, pages: scopeOf(v),
+  }));
+}
+
+async function cropFlow() {
+  if (!S.pages.length) return;
+  const v = await formDialog({
+    title: 'Crop pages', ok: 'Crop and save',
+    intro: 'Trim space off the edges. Measured in millimetres from each edge, as you see the page.',
+    fields: [
+      { id: 'top', label: 'Top (mm)', type: 'number', value: 10, min: 0, max: 400, half: true },
+      { id: 'bottom', label: 'Bottom (mm)', type: 'number', value: 10, min: 0, max: 400, half: true },
+      { id: 'left', label: 'Left (mm)', type: 'number', value: 10, min: 0, max: 400, half: true },
+      { id: 'right', label: 'Right (mm)', type: 'number', value: 10, min: 0, max: 400, half: true },
+      ...scopeField(),
+    ],
+    validate: (x) => (['top', 'bottom', 'left', 'right'].some((k) => x[k] == null || x[k] < 0) ? 'Margins must be 0 or more.' : ''),
+  });
+  if (!v) return;
+  await runTool('Cropping…', 'cropped', 'Cropped copy saved. Cropped-away content is hidden, not erased.', (b) => tools.cropPages(b, {
+    top: v.top * MM, bottom: v.bottom * MM, left: v.left * MM, right: v.right * MM, pages: scopeOf(v),
+  }));
+}
+
+async function pageSizeFlow() {
+  if (!S.pages.length) return;
+  const v = await formDialog({
+    title: 'Change page size', ok: 'Resize and save',
+    intro: 'Scales every page onto a standard paper size. Links and form fields become flat.',
+    fields: [
+      { id: 'size', label: 'Paper size', type: 'select', value: 'a4', options: [['a4', 'A4'], ['a3', 'A3'], ['a5', 'A5'], ['letter', 'Letter'], ['legal', 'Legal']] },
+      { id: 'orientation', label: 'Orientation', type: 'select', options: [['auto', 'Match each page'], ['portrait', 'Portrait'], ['landscape', 'Landscape']] },
+      { id: 'mode', label: 'Scaling', type: 'select', options: [['fit', 'Fit inside the page'], ['fill', 'Fill the page (edges may be cut)']] },
+      { id: 'margin', label: 'Margin (mm)', type: 'number', value: 0, min: 0, max: 50 },
+    ],
+    validate: (x) => (x.margin == null || x.margin < 0 ? 'Margin must be 0 or more.' : ''),
+  });
+  if (!v) return;
+  await runTool('Resizing pages…', v.size, 'Resized copy saved.', (b) => tools.resizePages(b, { ...v, margin: v.margin * MM }));
+}
+
+// ------------------------------------------------------------------ tool pages (protect-pdf.html, merge-pdf.html ...)
+// Each page sets <body data-tool data-mode data-action data-select>. Home has data-tool="home".
+const PAGE = document.body.dataset;
+const NO_DOC_TOOLS = ['merge', 'img2pdf', 'unlock'];      // pick their own files
+const MANUAL_TOOLS = ['compress', 'img2pdf', 'export-images'];  // need options chosen first
+function afterOpen() {
+  if (PAGE.mode === 'convert') setMode('convert'); else setMode('edit');
+  if (PAGE.select) setTool(PAGE.select);
+}
+/** Called by the big drop area on a tool page. Opens a PDF, then runs the page's tool. */
+async function startTool(name = PAGE.action) {
+  if (!name || !actions[name]) { return actions.open(); }
+  if (!NO_DOC_TOOLS.includes(name) && !S.pages.length) {
+    const f = await io.pickPdfs(false);
+    if (!f.length) return;
+    await openEntries(f);
+    afterOpen();
+  }
+  if (MANUAL_TOOLS.includes(name)) { toast('Choose your options in the card, then press the button.'); return; }
+  await actions[name]();
+}
+
 const actions = {
-  open: async () => { const f = await io.pickPdfs(false); if (f.length) { await openEntries(f); setMode('edit'); } },
+  open: async () => { const f = await io.pickPdfs(false); if (f.length) { await openEntries(f); afterOpen(); } },
   save: savePdf,
+  'start-tool': () => startTool(),
   undo, redo,
   'zoom-in': () => setZoom(S.zoom * 1.2),
   'zoom-out': () => setZoom(S.zoom / 1.2),
@@ -1547,6 +1786,12 @@ const actions = {
   'export-images': exportImages,
   'export-text': exportText,
   compress,
+  protect: protectFlow,
+  unlock: unlockFlow,
+  'page-numbers': pageNumbersFlow,
+  watermark: watermarkFlow,
+  crop: cropFlow,
+  'page-size': pageSizeFlow,
   split: openSplit,
   'split-go': doSplit,
   'rot-left': () => rotateSel(-90),
@@ -1629,7 +1874,14 @@ window.addEventListener('drop', async (e) => {
   const imgEntries = await Promise.all(imgs.map(io.fileToEntry));
   if (pdfEntries.length) {
     if (S.mode === 'pages' && S.pages.length) await openEntries(pdfEntries, { append: true, at: insertPos() });
-    else { await openEntries(pdfEntries); }
+    else {
+      await openEntries(pdfEntries);
+      if (PAGE.tool && PAGE.tool !== 'home') {
+        afterOpen();
+        if (PAGE.action && !NO_DOC_TOOLS.includes(PAGE.action) && !MANUAL_TOOLS.includes(PAGE.action)) actions[PAGE.action]?.();
+        else if (MANUAL_TOOLS.includes(PAGE.action)) toast('Choose your options in the card, then press the button.');
+      }
+    }
   } else if (imgEntries.length) {
     if (S.pages.length && S.mode === 'edit') {
       const { url, w, h } = await fileToDataUrl(imgEntries[0]);
@@ -1646,15 +1898,18 @@ window.addEventListener('resize', () => { /* keep zoom; nothing to do */ });
 
 // ------------------------------------------------------------------ init
 hydrateIcons();
-if (!io.isDesktop) {
-  $('.drop-card p').textContent = 'Edit text, sign, highlight, fill forms, organise pages and convert, right here in your browser.';
-  $('.drop-card .tiny').textContent = 'Your files are processed on your device and never uploaded.';
-}
 buildSwatches();
 updateProps();
 updateButtons();
+// tool pages start in their own mode, with their tool's card first
+if (PAGE.mode && PAGE.mode !== 'edit') setMode(PAGE.mode);
+document.body.removeAttribute('data-boot');
+if (PAGE.action) {
+  const card = $(`.ccard [data-action="${PAGE.action}"]`)?.closest('.ccard');
+  if (card) { card.classList.add('featured'); card.parentNode.prepend(card); }
+}
 io.onOpenPaths((entries) => openEntries(entries));
 io.pendingFiles().then((entries) => { if (entries.length) openEntries(entries); });
 
 // test hook
-window.__pdfEditor = { S, build, openEntries, setTool, setMode, rebuildAll };
+window.__pdfEditor = { S, build, openEntries, setTool, setMode, rebuildAll, startTool, actions };

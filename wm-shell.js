@@ -112,6 +112,12 @@
   });
   window.addEventListener('load', function () {
     var seen = false; try { seen = localStorage.getItem(TOUR_KEY) === '1'; } catch (e) {}
-    if (!seen) setTimeout(startTour, 1200);
+    if (!seen && document.body.dataset.tool === 'home') setTimeout(startTour, 1200);
+  });
+
+  /* ---------- upload areas work with the keyboard too (Enter or Space) ---------- */
+  document.addEventListener('keydown', function (e) {
+    var d = e.target.closest && e.target.closest('.file-drop');
+    if (d && d === e.target && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); d.click(); }
   });
 })();
