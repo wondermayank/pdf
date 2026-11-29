@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Resize PDF: Change Page Dimensions Free Online | WonderMayank</title>
 <meta name="description" content="Resize PDF pages in your browser. Free, no sign-up, nothing is uploaded. Change a PDF to A4, A5, Letter or a custom size, or scale pages by percent on phone or laptop.">
-<link rel="canonical" href="https://project.wondermayank.in/tools/pdf/resize">
+<link rel="canonical" href="https://pdf.wondermayank.in/resize.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" id="metaTheme" content="#573AFC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WonderMayank">
 <meta property="og:title" content="Resize PDF: Change Page Dimensions Free Online | WonderMayank">
 <meta property="og:description" content="Resize PDF pages in your browser. Free, no sign-up, nothing is uploaded. Change a PDF to A4, A5, Letter or a custom size, or scale pages by percent on phone or laptop.">
-<meta property="og:url" content="https://project.wondermayank.in/tools/pdf/resize">
+<meta property="og:url" content="https://pdf.wondermayank.in/resize.html">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Resize PDF: Change Page Dimensions Free Online | WonderMayank">
@@ -32,7 +32,7 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
  "@context": "https://schema.org",
  "@type": "WebApplication",
  "name": "Resize PDF",
- "url": "https://project.wondermayank.in/tools/pdf/resize",
+ "url": "https://pdf.wondermayank.in/resize.html",
  "description": "Resize PDF pages in your browser. Free, no sign-up, nothing is uploaded. Change a PDF to A4, A5, Letter or a custom size, or scale pages by percent on phone or laptop.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
@@ -124,19 +124,19 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
    "@type": "ListItem",
    "position": 1,
    "name": "Home",
-   "item": "https://project.wondermayank.in/"
+   "item": "https://pdf.wondermayank.in/"
   },
   {
    "@type": "ListItem",
    "position": 2,
    "name": "Tools",
-   "item": "https://project.wondermayank.in/tools"
+   "item": "https://pdf.wondermayank.in/#allToolsSec"
   },
   {
    "@type": "ListItem",
    "position": 3,
    "name": "Resize PDF",
-   "item": "https://project.wondermayank.in/tools/pdf/resize"
+   "item": "https://pdf.wondermayank.in/resize.html"
   }
  ]
 }
@@ -802,7 +802,7 @@ a.pm-ib{text-decoration:none}
 <!-- ============ HEADER ============ -->
 <header class="nav">
 <div class="wrap">
-<a aria-label="WonderMayank Projects home" class="brand" href="https://project.wondermayank.in/">
+<a aria-label="WonderMayank Projects home" class="brand" href="https://pdf.wondermayank.in/">
 <span class="brand-mark"><img alt="WonderMayank logo" height="32" src="/favicon.svg" width="32"></span>
 <span class="brand-text">
 <span class="brand-name">Wonder<span class="brand-accent">Mayank</span></span>
@@ -810,8 +810,8 @@ a.pm-ib{text-decoration:none}
 </span>
 </a>
 <nav aria-label="Main navigation" class="nav-links">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 </nav>
@@ -837,8 +837,8 @@ a.pm-ib{text-decoration:none}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 <a href="https://thundertest.indevs.in">Mock Test</a>
@@ -850,7 +850,7 @@ a.pm-ib{text-decoration:none}
 <section class="sec" id="resize">
   <div class="wrap">
     <div class="sec-head">
-      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://project.wondermayank.in/">Home</a></li><li><a href="https://project.wondermayank.in/tools">Tools</a></li><li><span aria-current="page">Resize PDF</span></li></ol></nav>
+      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://pdf.wondermayank.in/">Home</a></li><li><a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a></li><li><span aria-current="page">Resize PDF</span></li></ol></nav>
       <h1>Resize a PDF to <span class="accent">any page size</span></h1>
       <p>Change page dimensions to A4, A5, Letter, a custom size or a percent. Everything happens on your phone or laptop. Nothing is uploaded.</p>
     </div>
@@ -1477,7 +1477,7 @@ async function resize(){
       setProgress(4+Math.min(1,(i+CH)/n)*90,'Resizing page '+Math.min(n,i+CH)+' of '+n);
       if(Date.now()-last>40){ await tick(); last=Date.now(); }
     }
-    out.setTitle(prefix); out.setProducer('WonderMayank Resize PDF'); out.setCreator('project.wondermayank.in');
+    out.setTitle(prefix); out.setProducer('WonderMayank Resize PDF'); out.setCreator('pdf.wondermayank.in');
     setProgress(96,'Saving…'); await tick();
     var bytes=await out.save();
     var blob=new Blob([bytes],{type:'application/pdf'});

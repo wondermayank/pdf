@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>HTML to PDF: Convert HTML Files and Code to PDF Free Online | WonderMayank</title>
 <meta name="description" content="Turn HTML files or pasted HTML code into a PDF in your browser. Free, no sign-up, nothing is uploaded. Choose page size and layout, then download on phone or laptop.">
-<link rel="canonical" href="https://project.wondermayank.in/tools/pdf/html-to-pdf">
+<link rel="canonical" href="https://pdf.wondermayank.in/html-to-pdf.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" id="metaTheme" content="#573AFC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WonderMayank">
 <meta property="og:title" content="HTML to PDF: Convert HTML Files and Code to PDF Free Online | WonderMayank">
 <meta property="og:description" content="Turn HTML files or pasted HTML code into a PDF in your browser. Free, no sign-up, nothing is uploaded. Choose page size and layout, then download on phone or laptop.">
-<meta property="og:url" content="https://project.wondermayank.in/tools/pdf/html-to-pdf">
+<meta property="og:url" content="https://pdf.wondermayank.in/html-to-pdf.html">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="HTML to PDF: Convert HTML Files and Code to PDF Free Online | WonderMayank">
@@ -32,7 +32,7 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
  "@context": "https://schema.org",
  "@type": "WebApplication",
  "name": "HTML to PDF",
- "url": "https://project.wondermayank.in/tools/pdf/html-to-pdf",
+ "url": "https://pdf.wondermayank.in/html-to-pdf.html",
  "description": "Turn HTML files or pasted HTML code into a PDF in your browser. Free, no sign-up, nothing is uploaded. Choose page size and layout, then download on phone or laptop.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
@@ -116,19 +116,19 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
    "@type": "ListItem",
    "position": 1,
    "name": "Home",
-   "item": "https://project.wondermayank.in/"
+   "item": "https://pdf.wondermayank.in/"
   },
   {
    "@type": "ListItem",
    "position": 2,
    "name": "Tools",
-   "item": "https://project.wondermayank.in/tools"
+   "item": "https://pdf.wondermayank.in/#allToolsSec"
   },
   {
    "@type": "ListItem",
    "position": 3,
    "name": "HTML to PDF",
-   "item": "https://project.wondermayank.in/tools/pdf/html-to-pdf"
+   "item": "https://pdf.wondermayank.in/html-to-pdf.html"
   }
  ]
 }
@@ -804,7 +804,7 @@ a.pm-ib{text-decoration:none}
 <!-- ============ HEADER ============ -->
 <header class="nav">
 <div class="wrap">
-<a aria-label="WonderMayank Projects home" class="brand" href="https://project.wondermayank.in/">
+<a aria-label="WonderMayank Projects home" class="brand" href="https://pdf.wondermayank.in/">
 <span class="brand-mark"><img alt="WonderMayank logo" height="32" src="/favicon.svg" width="32"></span>
 <span class="brand-text">
 <span class="brand-name">Wonder<span class="brand-accent">Mayank</span></span>
@@ -812,8 +812,8 @@ a.pm-ib{text-decoration:none}
 </span>
 </a>
 <nav aria-label="Main navigation" class="nav-links">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 </nav>
@@ -839,8 +839,8 @@ a.pm-ib{text-decoration:none}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 <a href="https://thundertest.indevs.in">Mock Test</a>
@@ -852,7 +852,7 @@ a.pm-ib{text-decoration:none}
 <section class="sec" id="convert">
   <div class="wrap">
     <div class="sec-head">
-      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://project.wondermayank.in/">Home</a></li><li><a href="https://project.wondermayank.in/tools">Tools</a></li><li><span aria-current="page">HTML to PDF</span></li></ol></nav>
+      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://pdf.wondermayank.in/">Home</a></li><li><a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a></li><li><span aria-current="page">HTML to PDF</span></li></ol></nav>
       <h1>HTML to PDF, <span class="accent">instantly</span></h1>
       <p>Turn HTML files or pasted code into PDF on your phone or laptop. Add one page or many. Nothing is uploaded.</p>
     </div>
@@ -1314,7 +1314,7 @@ async function convertOne(it,c,pdfName,onPage){
     T=Math.max(de.scrollHeight,bd.scrollHeight,Hl);
     var offs=pageOffsets(d,T,Hl),n=offs.length,orient=c.land?'landscape':'portrait';
     var pdf=new window.jspdf.jsPDF({unit:'mm',format:[c.lo,c.hi],orientation:orient,compress:true});
-    pdf.setProperties({title:baseName(it.name),creator:'project.wondermayank.in',author:''});
+    pdf.setProperties({title:baseName(it.name),creator:'pdf.wondermayank.in',author:''});
     var maxH=Math.max(Hl,Math.floor(14e6/(lw*c.s*c.s))),p=0,pc=document.createElement('canvas'),px=pc.getContext('2d');
     while(p<n){
       var q=p; while(q+1<n&&((q+2<n?offs[q+2]:T)-offs[p])<=maxH) q++;

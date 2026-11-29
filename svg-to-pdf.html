@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SVG to PDF: Convert Vector Art to PDF Free Online | WonderMayank</title>
 <meta name="description" content="Convert SVG files to PDF in your browser. Keep vector quality, pick the page size, merge many files. Free, no sign-up, nothing is uploaded.">
-<link rel="canonical" href="https://project.wondermayank.in/tools/pdf/svg-to-pdf">
+<link rel="canonical" href="https://pdf.wondermayank.in/svg-to-pdf.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" id="metaTheme" content="#573AFC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WonderMayank">
 <meta property="og:title" content="SVG to PDF: Convert Vector Art to PDF Free Online | WonderMayank">
 <meta property="og:description" content="Convert SVG files to PDF in your browser. Keep vector quality, pick the page size, merge many files. Free, no sign-up, nothing is uploaded.">
-<meta property="og:url" content="https://project.wondermayank.in/tools/pdf/svg-to-pdf">
+<meta property="og:url" content="https://pdf.wondermayank.in/svg-to-pdf.html">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SVG to PDF: Convert Vector Art to PDF Free Online | WonderMayank">
@@ -32,7 +32,7 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
  "@context": "https://schema.org",
  "@type": "WebApplication",
  "name": "SVG to PDF",
- "url": "https://project.wondermayank.in/tools/pdf/svg-to-pdf",
+ "url": "https://pdf.wondermayank.in/svg-to-pdf.html",
  "description": "Convert SVG files to PDF in your browser. Keep vector quality, pick the page size, merge many files. Free, no sign-up, nothing is uploaded.",
  "applicationCategory": "UtilitiesApplication",
  "operatingSystem": "Any",
@@ -140,19 +140,19 @@ var m=document.getElementById('metaTheme');if(m)m.setAttribute('content',t==='da
    "@type": "ListItem",
    "position": 1,
    "name": "Home",
-   "item": "https://project.wondermayank.in/"
+   "item": "https://pdf.wondermayank.in/"
   },
   {
    "@type": "ListItem",
    "position": 2,
    "name": "Tools",
-   "item": "https://project.wondermayank.in/tools"
+   "item": "https://pdf.wondermayank.in/#allToolsSec"
   },
   {
    "@type": "ListItem",
    "position": 3,
    "name": "SVG to PDF",
-   "item": "https://project.wondermayank.in/tools/pdf/svg-to-pdf"
+   "item": "https://pdf.wondermayank.in/svg-to-pdf.html"
   }
  ]
 }
@@ -828,7 +828,7 @@ a.pm-ib{text-decoration:none}
 <!-- ============ HEADER ============ -->
 <header class="nav">
 <div class="wrap">
-<a aria-label="WonderMayank Projects home" class="brand" href="https://project.wondermayank.in/">
+<a aria-label="WonderMayank Projects home" class="brand" href="https://pdf.wondermayank.in/">
 <span class="brand-mark"><img alt="WonderMayank logo" height="32" src="/favicon.svg" width="32"></span>
 <span class="brand-text">
 <span class="brand-name">Wonder<span class="brand-accent">Mayank</span></span>
@@ -836,8 +836,8 @@ a.pm-ib{text-decoration:none}
 </span>
 </a>
 <nav aria-label="Main navigation" class="nav-links">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 </nav>
@@ -863,8 +863,8 @@ a.pm-ib{text-decoration:none}
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-<a href="https://project.wondermayank.in/">Home</a>
-<a href="https://project.wondermayank.in/tools">Tools</a>
+<a href="https://pdf.wondermayank.in/">Home</a>
+<a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a>
 <a href="https://wondermayank.in/about">About</a>
 <a href="https://wondermayank.in/new">New</a>
 <a href="https://thundertest.indevs.in">Mock Test</a>
@@ -876,7 +876,7 @@ a.pm-ib{text-decoration:none}
 <section class="sec" id="convert">
   <div class="wrap">
     <div class="sec-head">
-      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://project.wondermayank.in/">Home</a></li><li><a href="https://project.wondermayank.in/tools">Tools</a></li><li><span aria-current="page">SVG to PDF</span></li></ol></nav>
+      <nav class="ds-crumbs pm-crumbs" aria-label="Breadcrumb"><ol><li><a href="https://pdf.wondermayank.in/">Home</a></li><li><a href="https://pdf.wondermayank.in/#allToolsSec">Tools</a></li><li><span aria-current="page">SVG to PDF</span></li></ol></nav>
       <h1>SVG to PDF, <span class="accent">sharp at any size</span></h1>
       <p>Turn vector art into PDF on your phone or laptop. Keep it vector, pick the page, merge many files. Nothing is uploaded.</p>
     </div>
@@ -1534,7 +1534,7 @@ async function buildPdf(list,c,onP){
     onP(i+1,list.length);
     if(!pdf){
       pdf=new J({unit:'mm',format:[pl.lo,pl.hi],orientation:pl.land?'landscape':'portrait',compress:true});
-      pdf.setProperties({title:list.length===1?baseName(it.name):'SVG to PDF',creator:'project.wondermayank.in',author:''});
+      pdf.setProperties({title:list.length===1?baseName(it.name):'SVG to PDF',creator:'pdf.wondermayank.in',author:''});
     } else pdf.addPage([pl.lo,pl.hi],pl.land?'landscape':'portrait');
     paintBg(pdf,pl,c);
     if(c.mode==='vector'&&vecOK(pdf)){
