@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
 <link rel="stylesheet" href="wm-theme.css?v=3">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this PDF editor really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no signup, no watermark on your files and no page limit. Open a PDF, make your changes and save it."}},{"@type":"Question","name":"Are my PDF files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs inside your browser, so your PDF stays on your device. Nothing is sent to us or anyone else, which makes it safe for ID cards, contracts and certificates."}},{"@type":"Question","name":"How do I edit text in an existing PDF?","acceptedAnswer":{"@type":"Answer","text":"Open the PDF, choose the Edit text tool and click the line you want to change. Type the new words and they replace the old ones. It works best on PDFs that contain real text. A scanned PDF is only a picture, so use Add text on top of it instead."}},{"@type":"Question","name":"How do I sign a PDF online?","acceptedAnswer":{"@type":"Answer","text":"Choose the Sign tool, then draw your signature, type it or upload an image of it. Click where it should go on the page, drag to move it and drag the corner to resize it. You can save your signature in the browser to reuse it."}},{"@type":"Question","name":"How do I add a password to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert, press Password protect and type a password. The file is locked with AES-256 encryption. You can also switch off printing, copying or editing. Keep the password safe, because a lost password cannot be recovered."}},{"@type":"Question","name":"How do I remove a password from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert and press Unlock PDF, choose your file and enter its password. When the file opens, press Save PDF. The new copy has no password and no restrictions. This only works if you know the password, as this tool cannot guess or break one."}},{"@type":"Question","name":"How do I add page numbers or a watermark?","acceptedAnswer":{"@type":"Answer","text":"Open Convert and choose Page numbers or Watermark. Pick the style, position and colour, and the editor saves a new copy with the numbers or watermark on every page. A watermark can be text or an image, in the middle or repeated across the page."}},{"@type":"Question","name":"Can I merge, split, reorder, crop and compress PDFs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Merge and Split are in Convert, and you can reorder, rotate, delete and extract pages in the Pages view. Crop pages and Change page size are in Convert too. Compress has a Light mode that keeps text selectable and Strong modes that turn pages into images for a much smaller file."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"It opens and works on phones, but the editor is built for a larger screen. For detailed editing like moving text or placing signatures, a laptop or desktop is easier."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to edit a PDF in 4 steps","step":[{"@type":"HowToStep","name":"Open your PDF","text":"Press Open or drag the file onto the page. It stays on your device."},{"@type":"HowToStep","name":"Edit it","text":"Pick a tool on the left: edit text, add text, highlight, draw, shapes, images or your signature."},{"@type":"HowToStep","name":"Organise or convert","text":"Use Pages to reorder or split, and Convert to compress, protect, number or watermark."},{"@type":"HowToStep","name":"Save a new copy","text":"Press Save PDF. You get a new file and your original is never changed."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Editor by WonderMayank","url":"https://pdf.wondermayank.in/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free PDF editor in your browser. Edit text, sign, highlight, fill forms, reorder pages, merge, split, compress, add a password and more. Files never leave your device."}</script>
@@ -108,17 +108,17 @@
       <button class="tool" data-tool="text" title="Add text (T)"><i data-icon="text"></i><span>Add text</span></button>
       <button class="tool" data-tool="highlight" title="Highlight (H)"><i data-icon="highlight"></i><span>Highlight</span></button>
       <button class="tool" data-tool="draw" title="Draw (D)"><i data-icon="draw"></i><span>Draw</span></button>
-      <button class="tool" data-tool="rect" title="Rectangle (R)"><i data-icon="rect"></i><span>Shape</span></button>
-      <button class="tool" data-tool="whiteout" title="Whiteout (W)"><i data-icon="eraser"></i><span>Whiteout</span></button>
-      <button class="tool" data-tool="image" title="Insert image (I)"><i data-icon="image"></i><span>Image</span></button>
-      <button class="tool" data-tool="sign" title="Signature (S)"><i data-icon="sign"></i><span>Sign</span></button>
       <div class="rail-sep"></div>
-      <button class="tool" data-tool="forms" title="Fill form fields (F)"><i data-icon="form"></i><span>Forms</span></button>
-      <div class="rail-sep"></div>
-      <button class="tool" id="railCatBtn" type="button" aria-expanded="false" aria-controls="railCatFly" title="All PDF Tools (3x3 Categories)">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg>
-        <span>All Tools</span>
-      </button>
+      <div class="rail-lbl">Categories</div>
+      <button class="rail-cat" type="button" data-cid="editor" aria-expanded="false" aria-controls="railCatFly" title="Editor Tools: Shape, Whiteout, Image, Sign, Forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 10h8M8 14h5"/></svg><span>Editor</span></button>
+      <button class="rail-cat" type="button" data-cid="organize" aria-expanded="false" aria-controls="railCatFly" title="Organize & Manage (15 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Organize</span></button>
+      <button class="rail-cat" type="button" data-cid="to-pdf" aria-expanded="false" aria-controls="railCatFly" title="Convert to PDF (15 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4M5 3v4h4M19 21v-4h-4"/></svg><span>To PDF</span></button>
+      <button class="rail-cat" type="button" data-cid="from-pdf" aria-expanded="false" aria-controls="railCatFly" title="Convert from PDF (16 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg><span>From PDF</span></button>
+      <button class="rail-cat" type="button" data-cid="security" aria-expanded="false" aria-controls="railCatFly" title="Security & Privacy (15 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Security</span></button>
+      <button class="rail-cat" type="button" data-cid="optimize" aria-expanded="false" aria-controls="railCatFly" title="Optimize & Compress (10 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Optimize</span></button>
+      <button class="rail-cat" type="button" data-cid="edit" aria-expanded="false" aria-controls="railCatFly" title="Edit & Annotate (15 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span>Edit PDF</span></button>
+      <button class="rail-cat" type="button" data-cid="advanced" aria-expanded="false" aria-controls="railCatFly" title="Advanced & Developer (15 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Advanced</span></button>
+      <button class="rail-cat" id="railCatBtn" type="button" data-cid="all" aria-expanded="false" aria-controls="railCatFly" title="All PDF Tools (101 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg><span>All Tools</span></button>
     </aside>
 
     <div class="rail-fly" id="railCatFly" role="region" aria-label="PDF Tool Categories">
@@ -361,8 +361,8 @@
     </ul>
     <div id="allToolsSec">
       <div class="all-tools-head">
-        <h3 class="seo-h3">All 101 PDF tools by category</h3>
-        <input class="all-search" id="allToolSearch" type="search" placeholder="Search 101 PDF tools..." aria-label="Search all PDF tools" autocomplete="off">
+        <h3 class="seo-h3">All PDF tools by category</h3>
+        <input class="all-search" id="allToolSearch" type="search" placeholder="Search all PDF tools..." aria-label="Search all PDF tools" autocomplete="off">
       </div>
       <div class="all-cats" id="allToolCats" role="tablist" aria-label="Filter PDF tool categories"></div>
       <div id="allToolGroups"></div>
@@ -552,45 +552,109 @@
 (function(){
   var CATS=[{"id":"organize","label":"Organize & Manage","tools":[{"n":"PDF Merger","d":"Combine multiple PDFs into one","s":"merger"},{"n":"PDF Splitter","d":"Split into separate files","s":"splitter"},{"n":"Extract Pages","d":"Pick specific pages to extract","s":"extract-pages"},{"n":"Delete Pages","d":"Remove unwanted pages","s":"delete-pages"},{"n":"Rotate PDF","d":"Rotate pages to any angle","s":"rotate"},{"n":"Reorder Pages","d":"Drag & drop to reorder","s":"reorder"},{"n":"PDF Shuffle","d":"Randomize page order","s":"shuffle"},{"n":"Bookmarks Manager","d":"Add & manage bookmarks","s":"bookmarks"},{"n":"Page Numbers","d":"Add custom page numbering","s":"page-numbers"},{"n":"PDF Crop","d":"Crop & trim page margins","s":"crop"},{"n":"Print to PDF","d":"Print any file as PDF","s":"print"},{"n":"Resize PDF","d":"Change page dimensions","s":"resize"},{"n":"PDF Binder","d":"Bind chapters into one doc","s":"binder"},{"n":"Batch Process","d":"Process multiple PDFs at once","s":"batch"},{"n":"PDF Preview","d":"Preview without downloading","s":"preview"}]},{"id":"to-pdf","label":"Convert to PDF","tools":[{"n":"Word to PDF","d":"DOCX/DOC → PDF instantly","s":"word-to-pdf"},{"n":"Excel to PDF","d":"XLSX/XLS → PDF sheets","s":"excel-to-pdf"},{"n":"PowerPoint to PDF","d":"PPTX/PPT → PDF slides","s":"ppt-to-pdf"},{"n":"Image to PDF","d":"JPG, PNG, WEBP → PDF","s":"image-to-pdf"},{"n":"HTML to PDF","d":"Webpage or URL → PDF","s":"html-to-pdf"},{"n":"EPUB to PDF","d":"eBook → PDF convert","s":"epub-to-pdf"},{"n":"TXT to PDF","d":"Plain text → styled PDF","s":"txt-to-pdf"},{"n":"SVG to PDF","d":"Vector art → PDF","s":"svg-to-pdf"},{"n":"CSV to PDF","d":"Spreadsheet data → PDF","s":"csv-to-pdf"},{"n":"Email to PDF","d":"MSG/EML → PDF archive","s":"email-to-pdf"},{"n":"ODT to PDF","d":"LibreOffice Writer → PDF","s":"odt-to-pdf"},{"n":"RTF to PDF","d":"Rich text format → PDF","s":"rtf-to-pdf"},{"n":"Markdown to PDF","d":"MD files → styled PDF","s":"markdown-to-pdf"},{"n":"Pages to PDF","d":"Apple Pages → PDF","s":"pages-to-pdf"},{"n":"PSD to PDF","d":"Photoshop file → PDF","s":"psd-to-pdf"}]},{"id":"from-pdf","label":"Convert from PDF","tools":[{"n":"PDF to Word","d":"PDF → editable DOCX","s":"pdf-to-word"},{"n":"PDF to Excel","d":"Tables → XLSX spreadsheet","s":"pdf-to-excel"},{"n":"PDF to PowerPoint","d":"PDF → editable PPTX","s":"pdf-to-ppt"},{"n":"PDF to JPG","d":"Export pages as JPG images","s":"pdf-to-jpg"},{"n":"PDF to PNG","d":"High-resolution PNG export","s":"pdf-to-png"},{"n":"PDF to EPUB","d":"PDF → e-reader format","s":"pdf-to-epub"},{"n":"PDF to TXT","d":"Extract all readable text","s":"pdf-to-txt"},{"n":"PDF to HTML","d":"PDF → web page format","s":"pdf-to-html"},{"n":"PDF to CSV","d":"Extract tables as CSV data","s":"pdf-to-csv"},{"n":"PDF to ZIP","d":"Bundle all pages as ZIP","s":"pdf-to-zip"},{"n":"PDF to SVG","d":"Convert pages to vector SVG","s":"pdf-to-svg"},{"n":"PDF to GIF","d":"Animated page preview GIF","s":"pdf-to-gif"},{"n":"PDF to TIFF","d":"High-quality TIFF export","s":"pdf-to-tiff"},{"n":"PDF to WEBP","d":"Modern web image format","s":"pdf-to-webp"},{"n":"PDF to ODT","d":"PDF → LibreOffice Writer","s":"pdf-to-odt"},{"n":"PDF Per Page","d":"PDF Slide To Print","s":"pageper"}]},{"id":"security","label":"Security & Privacy","tools":[{"n":"Add Password","d":"Encrypt PDF with password","s":"password"},{"n":"Remove Password","d":"Unlock password-protected PDF","s":"unlock"},{"n":"Add Watermark","d":"Text or image watermark","s":"watermark"},{"n":"Remove Watermark","d":"Erase watermarks from PDF","s":"remove-watermark"},{"n":"Sign PDF","d":"Add digital signature","s":"sign"},{"n":"Redact PDF","d":"Black out sensitive info","s":"redact"},{"n":"Certify PDF","d":"Add certificate to document","s":"certify"},{"n":"Permissions","d":"Set print / copy / edit rights","s":"permissions"},{"n":"Flatten PDF","d":"Remove interactive form fields","s":"flatten"},{"n":"Remove Metadata","d":"Strip personal / hidden data","s":"remove-metadata"},{"n":"PDF Validator","d":"Check PDF/A compliance","s":"validate"},{"n":"Check Signature","d":"Verify digital signatures","s":"verify-signature"},{"n":"Change Password","d":"Update document password","s":"change-password"},{"n":"Restrict Editing","d":"Lock content from editing","s":"restrict-editing"},{"n":"Audit Trail","d":"View document change log","s":"audit-trail"}]},{"id":"optimize","label":"Optimize & Compress","tools":[{"n":"Compress PDF","d":"Reduce file size drastically","s":"compress"},{"n":"Optimize for Web","d":"Fast-loading web-ready PDF","s":"optimize-web"},{"n":"Optimize for Print","d":"High-res print-ready PDF","s":"optimize-print"},{"n":"Optimize for Mobile","d":"Small size for mobile devices","s":"optimize-mobile"},{"n":"Lossless Compress","d":"Reduce size without quality loss","s":"lossless-compress"},{"n":"PDF Analyser","d":"Inspect file size & structure","s":"analyser"},{"n":"Image Compression","d":"Compress embedded images","s":"image-compress"},{"n":"DPI Converter","d":"Change image resolution / DPI","s":"dpi"},{"n":"Grayscale PDF","d":"Convert full colour to B&W","s":"grayscale"},{"n":"Linearize PDF","d":"Enable fast web streaming","s":"linearize"}]},{"id":"edit","label":"Edit & Annotate","tools":[{"n":"Edit PDF","d":"Add and edit text & shapes","s":"edit"},{"n":"Annotate PDF","d":"Highlight, comment, underline","s":"annotate"},{"n":"OCR PDF","d":"Make scanned PDFs searchable","s":"ocr"},{"n":"Deskew PDF","d":"Straighten crooked scans","s":"deskew"},{"n":"PDF Form Filler","d":"Fill interactive PDF forms","s":"form-filler"},{"n":"PDF Form Creator","d":"Create fillable form fields","s":"form-creator"},{"n":"PDF Compare","d":"Diff two versions side-by-side","s":"compare"},{"n":"Edit Metadata","d":"Change title, author, keywords","s":"metadata"},{"n":"Add Hyperlinks","d":"Insert clickable links into PDF","s":"hyperlink"},{"n":"Insert Image","d":"Add images anywhere in PDF","s":"add-image"},{"n":"Headers & Footers","d":"Add custom header and footer","s":"header-footer"},{"n":"Ruler & Measure","d":"Measure distances on PDF","s":"measure"},{"n":"Draw on PDF","d":"Freehand drawing tool","s":"draw"},{"n":"Sticky Notes","d":"Add pop-up comment notes","s":"sticky-notes"},{"n":"PDF Colouring","d":"Colour-fill text & shapes","s":"colour-fill"}]},{"id":"advanced","label":"Advanced & Developer","tools":[{"n":"PDF/A Converter","d":"Archive-compliant PDF/A","s":"pdf-a"},{"n":"Flatten Layers","d":"Merge all PDF layers into one","s":"flatten-layers"},{"n":"PDF to XML","d":"Extract structure as XML","s":"pdf-to-xml"},{"n":"Extract Attachments","d":"Save embedded file attachments","s":"extract-attachments"},{"n":"Embed Attachments","d":"Attach files inside PDF","s":"embed-attachments"},{"n":"Extract Images","d":"Save all embedded images","s":"extract-images"},{"n":"Extract Tables","d":"Pull tables into spreadsheet","s":"extract-tables"},{"n":"PDF Link Extractor","d":"List all hyperlinks in PDF","s":"extract-links"},{"n":"Invoice Generator","d":"Create PDF invoices fast","s":"invoice"},{"n":"Chart to PDF","d":"Export chart images as PDF","s":"chart-to-pdf"},{"n":"Screenshot to PDF","d":"Convert screenshots to PDF","s":"screenshot-to-pdf"},{"n":"QR Code to PDF","d":"Add QR codes to pages","s":"qr-code"},{"n":"PDF Page Layout","d":"Print booklet / 2-up / 4-up","s":"page-layout"},{"n":"PDF Newsletter","d":"Multi-column layout tool","s":"newsletter"},{"n":"PDF Inspector","d":"View raw PDF internals","s":"inspector"}]}];
   var EDITOR_LINKS=[
-    {n:'Edit Text',d:'Click any line to edit text',tool:'edittext'},
-    {n:'Add Text',d:'Place new text anywhere',tool:'text'},
-    {n:'Highlight',d:'Mark key text lines',tool:'highlight'},
-    {n:'Draw',d:'Freehand pen & ink',tool:'draw'},
-    {n:'Shapes',d:'Rectangles & boxes',tool:'rect'},
-    {n:'Whiteout',d:'Cover sensitive text',tool:'whiteout'},
-    {n:'Insert Image',d:'Add photos & logos',tool:'image'},
-    {n:'Sign PDF',d:'Draw, type or upload sign',tool:'sign'},
-    {n:'Fill Forms',d:'Interactive AcroForm fields',tool:'forms'}
+    {n:'Shape',d:'Rectangles & boxes (R)',tool:'rect',ic:'rect'},
+    {n:'Whiteout',d:'Cover sensitive text (W)',tool:'whiteout',ic:'eraser'},
+    {n:'Image',d:'Insert photos & logos (I)',tool:'image',ic:'image'},
+    {n:'Sign',d:'Draw, type or upload signature (S)',tool:'sign',ic:'sign'},
+    {n:'Forms',d:'Fill interactive PDF forms (F)',tool:'forms',ic:'form'}
   ];
+  var SVG_P={
+    rect:'<rect x="4" y="6" width="16" height="12" rx="2"/>',
+    eraser:'<path d="M7 20h13"/><path d="M4 15l9-9 6 6-7 7H8z"/><path d="M9 10l6 6"/>',
+    image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+    sign:'<path d="M3 17c2-1 3-6 5-6s0 6 2 6 2-4 4-4 1 3 3 3 2-2 4-2"/><path d="M3 21h18"/>',
+    form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/><rect x="8" y="15" width="3" height="3"/>',
+    merge:'<path d="M7 4v5a5 5 0 0 0 5 5 5 5 0 0 1 5 5v1"/><path d="M17 4v5a5 5 0 0 1-3 4.6"/><path d="M4 7l3-3 3 3M14 7l3-3 3 3"/>',
+    split:'<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>',
+    extract:'<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 10v7M9 14l3 3 3-3"/>',
+    trash:'<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>',
+    rotate:'<path d="M20 4v5h-5"/><path d="M19.5 13A8 8 0 1 1 18 6.5L20 9"/>',
+    grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+    hash:'<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+    crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14"/>',
+    resize:'<path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/>',
+    compress:'<path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.4-2"/>',
+    watermark:'<path d="M12 3s6 6.2 6 10a6 6 0 0 1-12 0c0-3.8 6-10 6-10z"/>',
+    text:'<path d="M5 7V5h14v2"/><path d="M12 5v14"/><path d="M9 19h6"/>',
+    draw:'<path d="M3 17c3-6 5 3 8-3s4-8 7-4 1 9 3 7"/>',
+    highlight:'<path d="M9 14l-3 3v3h3l3-3"/><path d="M9 14l7-9 4 4-9 7z"/><path d="M3 21h18" opacity=".5"/>',
+    file:'<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
+    convert:'<path d="M4 9h13l-3-3"/><path d="M20 15H7l3 3"/>',
+    folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    zap:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    qr:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14v7M14 19h5"/>',
+    shield:'<path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/>'
+  };
   var ICONS={
-    organize:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-    'to-pdf':'<path d="M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4M5 3v4h4M19 21v-4h-4"/>',
+    editor:SVG_P.rect,
+    organize:SVG_P.folder,
+    'to-pdf':SVG_P.convert,
     'from-pdf':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
-    security:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-    optimize:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-    edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
-    advanced:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
-    editor:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>',
-    all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'
+    security:SVG_P.lock,
+    optimize:SVG_P.zap,
+    edit:SVG_P.pen,
+    advanced:SVG_P.wrench,
+    all:SVG_P.grid
   };
   function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function svgTag(paths){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'; }
+  function pickToolIcon(s,cid){
+    if(SVG_P[s]) return SVG_P[s];
+    if(/merge|binder/.test(s)) return SVG_P.merge;
+    if(/split/.test(s)) return SVG_P.split;
+    if(/extract/.test(s)) return SVG_P.extract;
+    if(/delete/.test(s)) return SVG_P.trash;
+    if(/rotate|deskew/.test(s)) return SVG_P.rotate;
+    if(/reorder|shuffle|layout|pageper|newsletter/.test(s)) return SVG_P.grid;
+    if(/number|header-footer/.test(s)) return SVG_P.hash;
+    if(/crop/.test(s)) return SVG_P.crop;
+    if(/resize|dpi/.test(s)) return SVG_P.resize;
+    if(/compress|optimize|linearize/.test(s)) return SVG_P.compress;
+    if(/unlock/.test(s)) return SVG_P.unlock;
+    if(/password|restrict|permissions/.test(s)) return SVG_P.lock;
+    if(/certify|verify|validate|audit/.test(s)) return SVG_P.shield;
+    if(/watermark|remove-watermark/.test(s)) return SVG_P.watermark;
+    if(/sign/.test(s)) return SVG_P.sign;
+    if(/form/.test(s)) return SVG_P.form;
+    if(/hyperlink|link/.test(s)) return SVG_P.link;
+    if(/qr/.test(s)) return SVG_P.qr;
+    if(/image|jpg|png|webp|tiff|gif|svg|screenshot|chart|psd/.test(s)) return SVG_P.image;
+    if(/draw|colour/.test(s)) return SVG_P.draw;
+    if(/annotate|sticky/.test(s)) return SVG_P.highlight;
+    if(/txt|ocr|word|markdown|rtf|odt|epub|html|xml|email|csv|excel|ppt|pages|metadata/.test(s)) return SVG_P.text;
+    return ICONS[cid]||SVG_P.file;
+  }
+  function activateEditorTool(toolName){
+    var editTab=document.querySelector('.mode[data-mode="edit"]');
+    if(editTab&&!editTab.classList.contains('active')) editTab.click();
+    if(window.__pdfEditor&&typeof window.__pdfEditor.setTool==='function'){
+      window.__pdfEditor.setTool(toolName);
+    }
+  }
 
-  /* ---------- SIDEBAR 3x3 CATEGORY FLYOUT ---------- */
-  var railBtn=document.getElementById('railCatBtn');
+  /* ---------- SIDEBAR 9-CATEGORY FLYOUT ---------- */
+  var rail=document.getElementById('toolrail');
+  var railCats=rail? [].slice.call(rail.querySelectorAll('.rail-cat[data-cid]')) : [];
   var fly=document.getElementById('railCatFly');
   var grid=document.getElementById('railCatGrid');
   var list=document.getElementById('railCatTools');
   var flyTitle=document.getElementById('railCatTitle');
   var closeBtn=document.getElementById('railCatClose');
-  var activeTile='organize', pinned=false, hoverTimer=null;
+  var activeTile='editor', pinned=false, hoverTimer=null;
 
   function renderFlyTools(id){
     activeTile=id;
     [].forEach.call(grid.querySelectorAll('.cat-tile'),function(b){ b.classList.toggle('on',b.getAttribute('data-cid')===id); });
+    railCats.forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-cid')===id&&fly.classList.contains('open')); });
     if(id==='editor'){
-      flyTitle.textContent='In-Page Editor Tools';
+      flyTitle.textContent='Editor Tools (5)';
       list.innerHTML=EDITOR_LINKS.map(function(t){
-        return '<button class="rail-tlink" type="button" data-pick-tool="'+t.tool+'" style="border:0;text-align:left;cursor:pointer"><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></button>';
+        return '<button class="rail-tlink" type="button" data-pick-tool="'+t.tool+'"><span class="rail-tlink-ico">'+svgTag(SVG_P[t.ic]||SVG_P.rect)+'</span><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></button>';
       }).join('');
       return;
     }
@@ -599,7 +663,7 @@
       var out='';
       CATS.forEach(function(c){
         c.tools.forEach(function(t){
-          out+='<a class="rail-tlink" href="'+esc(t.s)+'.html"><b>'+esc(t.n)+'</b><span>'+esc(c.label)+'</span></a>';
+          out+='<a class="rail-tlink" href="'+esc(t.s)+'.html"><span class="rail-tlink-ico">'+svgTag(pickToolIcon(t.s,c.id))+'</span><b>'+esc(t.n)+'</b><span>'+esc(c.label)+'</span></a>';
         });
       });
       list.innerHTML=out;
@@ -608,45 +672,54 @@
     var cat=CATS.filter(function(c){return c.id===id;})[0]||CATS[0];
     flyTitle.textContent=cat.label+' ('+cat.tools.length+')';
     list.innerHTML=cat.tools.map(function(t){
-      return '<a class="rail-tlink" href="'+esc(t.s)+'.html"><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></a>';
+      return '<a class="rail-tlink" href="'+esc(t.s)+'.html"><span class="rail-tlink-ico">'+svgTag(pickToolIcon(t.s,cat.id))+'</span><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></a>';
     }).join('');
   }
 
-  if(railBtn&&fly&&grid&&list){
-    var tiles=CATS.map(function(c){return {id:c.id,label:c.label,cnt:c.tools.length+' tools'};});
-    tiles.push({id:'editor',label:'Editor Tools',cnt:'9 tools'});
+  if(railCats.length&&fly&&grid&&list){
+    var tiles=[{id:'editor',label:'Editor',cnt:'5 tools'}];
+    CATS.forEach(function(c){ tiles.push({id:c.id,label:c.label,cnt:c.tools.length+' tools'}); });
     tiles.push({id:'all',label:'All Tools',cnt:'101 tools'});
     grid.innerHTML=tiles.map(function(t){
-      return '<button class="cat-tile" type="button" data-cid="'+t.id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[t.id]||ICONS.all)+'</svg><span>'+esc(t.label)+'</span><small>'+esc(t.cnt)+'</small></button>';
+      return '<button class="cat-tile" type="button" data-cid="'+t.id+'">'+svgTag(ICONS[t.id]||ICONS.all)+'<span>'+esc(t.label)+'</span><small>'+esc(t.cnt)+'</small></button>';
     }).join('');
-    renderFlyTools('organize');
+    renderFlyTools('editor');
 
-    function openFly(pin){
+    function openFly(cid,pin){
       clearTimeout(hoverTimer);
       if(pin) pinned=true;
       fly.classList.add('open');
-      railBtn.setAttribute('aria-expanded','true');
+      if(cid) renderFlyTools(cid);
+      railCats.forEach(function(b){
+        var match=b.getAttribute('data-cid')===activeTile;
+        b.setAttribute('aria-expanded',match?'true':'false');
+        b.classList.toggle('on',match);
+      });
     }
     function closeFly(force){
       if(pinned&&!force) return;
       pinned=false;
       fly.classList.remove('open');
-      railBtn.setAttribute('aria-expanded','false');
+      railCats.forEach(function(b){ b.setAttribute('aria-expanded','false'); b.classList.remove('on'); });
     }
 
-    railBtn.addEventListener('mouseenter',function(){ openFly(false); });
-    railBtn.addEventListener('mouseleave',function(){ hoverTimer=setTimeout(function(){closeFly(false);},180); });
+    railCats.forEach(function(btn){
+      var cid=btn.getAttribute('data-cid');
+      btn.addEventListener('mouseenter',function(){ openFly(cid,false); });
+      btn.addEventListener('mouseleave',function(){ hoverTimer=setTimeout(function(){closeFly(false);},180); });
+      btn.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(fly.classList.contains('open')&&pinned&&activeTile===cid){ closeFly(true); }
+        else { openFly(cid,true); }
+      });
+    });
+
     fly.addEventListener('mouseenter',function(){ clearTimeout(hoverTimer); });
     fly.addEventListener('mouseleave',function(){ hoverTimer=setTimeout(function(){closeFly(false);},180); });
 
-    railBtn.addEventListener('click',function(e){
-      e.stopPropagation();
-      if(fly.classList.contains('open')&&pinned) closeFly(true);
-      else openFly(true);
-    });
     closeBtn.addEventListener('click',function(){ closeFly(true); });
     document.addEventListener('click',function(e){
-      if(fly.classList.contains('open')&&!fly.contains(e.target)&&!railBtn.contains(e.target)) closeFly(true);
+      if(fly.classList.contains('open')&&!fly.contains(e.target)&&!e.target.closest('.rail-cat[data-cid]')) closeFly(true);
     });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeFly(true); });
 
@@ -665,30 +738,38 @@
     });
     list.addEventListener('click',function(e){
       var tb=e.target.closest('[data-pick-tool]'); if(!tb) return;
-      var toolBtn=document.querySelector('#toolrail .tool[data-tool="'+tb.getAttribute('data-pick-tool')+'"]');
-      if(toolBtn) toolBtn.click();
+      activateEditorTool(tb.getAttribute('data-pick-tool'));
       closeFly(true);
     });
   }
 
-  /* ---------- BOTTOM ALL 101 TOOLS DIRECTORY ---------- */
+  /* ---------- BOTTOM ALL PDF TOOLS DIRECTORY (More free PDF tools card style) ---------- */
   var catsWrap=document.getElementById('allToolCats');
   var groupsWrap=document.getElementById('allToolGroups');
   var searchIn=document.getElementById('allToolSearch');
   var curCat='all';
-  var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
   function renderDirectory(){
     var q=(searchIn?searchIn.value:'').toLowerCase().trim(),html='';
+    if(curCat==='all'||curCat==='editor'){
+      var edItems=EDITOR_LINKS.filter(function(t){ return !q||(t.n+' '+t.d+' '+t.tool).toLowerCase().indexOf(q)>-1; });
+      if(edItems.length){
+        html+='<div class="all-cat-group"><h4 class="all-cat-title">Editor Tools<span>'+edItems.length+' tools</span></h4><ul class="seo-grid">';
+        edItems.forEach(function(t){
+          html+='<li><button type="button" class="seo-card" data-pick-tool="'+esc(t.tool)+'"><span class="seo-ico">'+svgTag(SVG_P[t.ic]||SVG_P.rect)+'</span><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></button></li>';
+        });
+        html+='</ul></div>';
+      }
+    }
     CATS.forEach(function(c){
       if(curCat!=='all'&&c.id!==curCat) return;
       var items=c.tools.filter(function(t){
         return !q||(t.n+' '+t.d+' '+t.s).toLowerCase().indexOf(q)>-1;
       });
       if(!items.length) return;
-      html+='<div class="all-cat-group"><h4 class="all-cat-title">'+esc(c.label)+'<span>'+items.length+' tools</span></h4><ul class="all-grid-3">';
+      html+='<div class="all-cat-group"><h4 class="all-cat-title">'+esc(c.label)+'<span>'+items.length+' tools</span></h4><ul class="seo-grid">';
       items.forEach(function(t){
-        html+='<li><a href="'+esc(t.s)+'.html"><div><b>'+esc(t.n)+'</b><small>'+esc(t.d)+'</small></div>'+CHEV+'</a></li>';
+        html+='<li><a href="'+esc(t.s)+'.html"><span class="seo-ico">'+svgTag(pickToolIcon(t.s,c.id))+'</span><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></a></li>';
       });
       html+='</ul></div>';
     });
@@ -696,7 +777,9 @@
   }
 
   if(catsWrap&&groupsWrap){
-    var btns='<button class="all-cat-btn on" type="button" data-cat="all">All (101)</button>';
+    var totalCount=EDITOR_LINKS.length+CATS.reduce(function(a,c){return a+c.tools.length;},0);
+    var btns='<button class="all-cat-btn on" type="button" data-cat="all">All ('+totalCount+')</button>';
+    btns+='<button class="all-cat-btn" type="button" data-cat="editor">Editor Tools ('+EDITOR_LINKS.length+')</button>';
     CATS.forEach(function(c){
       btns+='<button class="all-cat-btn" type="button" data-cat="'+c.id+'">'+esc(c.label)+' ('+c.tools.length+')</button>';
     });
@@ -706,6 +789,11 @@
       curCat=b.getAttribute('data-cat');
       [].forEach.call(catsWrap.querySelectorAll('.all-cat-btn'),function(x){x.classList.toggle('on',x===b);});
       renderDirectory();
+    });
+    groupsWrap.addEventListener('click',function(e){
+      var tb=e.target.closest('[data-pick-tool]'); if(!tb) return;
+      window.scrollTo({top:0,behavior:'smooth'});
+      activateEditorTool(tb.getAttribute('data-pick-tool'));
     });
     if(searchIn) searchIn.addEventListener('input',renderDirectory);
     renderDirectory();
