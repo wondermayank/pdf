@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
 <link rel="stylesheet" href="wm-theme.css?v=3">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this PDF editor really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no signup, no watermark on your files and no page limit. Open a PDF, make your changes and save it."}},{"@type":"Question","name":"Are my PDF files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs inside your browser, so your PDF stays on your device. Nothing is sent to us or anyone else, which makes it safe for ID cards, contracts and certificates."}},{"@type":"Question","name":"How do I edit text in an existing PDF?","acceptedAnswer":{"@type":"Answer","text":"Open the PDF, choose the Edit text tool and click the line you want to change. Type the new words and they replace the old ones. It works best on PDFs that contain real text. A scanned PDF is only a picture, so use Add text on top of it instead."}},{"@type":"Question","name":"How do I sign a PDF online?","acceptedAnswer":{"@type":"Answer","text":"Choose the Sign tool, then draw your signature, type it or upload an image of it. Click where it should go on the page, drag to move it and drag the corner to resize it. You can save your signature in the browser to reuse it."}},{"@type":"Question","name":"How do I add a password to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert, press Password protect and type a password. The file is locked with AES-256 encryption. You can also switch off printing, copying or editing. Keep the password safe, because a lost password cannot be recovered."}},{"@type":"Question","name":"How do I remove a password from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert and press Unlock PDF, choose your file and enter its password. When the file opens, press Save PDF. The new copy has no password and no restrictions. This only works if you know the password, as this tool cannot guess or break one."}},{"@type":"Question","name":"How do I add page numbers or a watermark?","acceptedAnswer":{"@type":"Answer","text":"Open Convert and choose Page numbers or Watermark. Pick the style, position and colour, and the editor saves a new copy with the numbers or watermark on every page. A watermark can be text or an image, in the middle or repeated across the page."}},{"@type":"Question","name":"Can I merge, split, reorder, crop and compress PDFs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Merge and Split are in Convert, and you can reorder, rotate, delete and extract pages in the Pages view. Crop pages and Change page size are in Convert too. Compress has a Light mode that keeps text selectable and Strong modes that turn pages into images for a much smaller file."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"It opens and works on phones, but the editor is built for a larger screen. For detailed editing like moving text or placing signatures, a laptop or desktop is easier."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to edit a PDF in 4 steps","step":[{"@type":"HowToStep","name":"Open your PDF","text":"Press Open or drag the file onto the page. It stays on your device."},{"@type":"HowToStep","name":"Edit it","text":"Pick a tool on the left: edit text, add text, highlight, draw, shapes, images or your signature."},{"@type":"HowToStep","name":"Organise or convert","text":"Use Pages to reorder or split, and Convert to compress, protect, number or watermark."},{"@type":"HowToStep","name":"Save a new copy","text":"Press Save PDF. You get a new file and your original is never changed."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Editor by WonderMayank","url":"https://pdf.wondermayank.in/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free PDF editor in your browser. Edit text, sign, highlight, fill forms, reorder pages, merge, split, compress, add a password and more. Files never leave your device."}</script>
@@ -121,12 +121,11 @@
       <button class="rail-cat" id="railCatBtn" type="button" data-cid="all" aria-expanded="false" aria-controls="railCatFly" title="All PDF Tools (101 tools)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg><span>All Tools</span></button>
     </aside>
 
-    <div class="rail-fly" id="railCatFly" role="region" aria-label="PDF Tool Categories">
+    <div class="rail-fly" id="railCatFly" role="region" aria-label="PDF Category Tools">
       <div class="rail-fly-head">
-        <b id="railCatTitle">All Categories (3x3)</b>
+        <b id="railCatTitle">Editor Tools (5)</b>
         <button class="btn small ghost" type="button" id="railCatClose" aria-label="Close tools menu">Close</button>
       </div>
-      <div class="cat-3x3" id="railCatGrid"></div>
       <div class="rail-fly-tools" id="railCatTools"></div>
     </div>
 
@@ -638,11 +637,10 @@
     }
   }
 
-  /* ---------- SIDEBAR 9-CATEGORY FLYOUT ---------- */
+  /* ---------- SIDEBAR 9-CATEGORY FLYOUT (sub-items only) ---------- */
   var rail=document.getElementById('toolrail');
   var railCats=rail? [].slice.call(rail.querySelectorAll('.rail-cat[data-cid]')) : [];
   var fly=document.getElementById('railCatFly');
-  var grid=document.getElementById('railCatGrid');
   var list=document.getElementById('railCatTools');
   var flyTitle=document.getElementById('railCatTitle');
   var closeBtn=document.getElementById('railCatClose');
@@ -650,7 +648,6 @@
 
   function renderFlyTools(id){
     activeTile=id;
-    [].forEach.call(grid.querySelectorAll('.cat-tile'),function(b){ b.classList.toggle('on',b.getAttribute('data-cid')===id); });
     railCats.forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-cid')===id&&fly.classList.contains('open')); });
     if(id==='editor'){
       flyTitle.textContent='Editor Tools (5)';
@@ -677,13 +674,7 @@
     }).join('');
   }
 
-  if(railCats.length&&fly&&grid&&list){
-    var tiles=[{id:'editor',label:'Editor',cnt:'5 tools'}];
-    CATS.forEach(function(c){ tiles.push({id:c.id,label:c.label,cnt:c.tools.length+' tools'}); });
-    tiles.push({id:'all',label:'All Tools',cnt:'101 tools'});
-    grid.innerHTML=tiles.map(function(t){
-      return '<button class="cat-tile" type="button" data-cid="'+t.id+'">'+svgTag(ICONS[t.id]||ICONS.all)+'<span>'+esc(t.label)+'</span><small>'+esc(t.cnt)+'</small></button>';
-    }).join('');
+  if(railCats.length&&fly&&list){
     renderFlyTools('editor');
 
     function openFly(cid,pin){
@@ -724,19 +715,6 @@
     });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeFly(true); });
 
-    grid.addEventListener('mouseover',function(e){
-      var b=e.target.closest('.cat-tile'); if(!b) return;
-      renderFlyTools(b.getAttribute('data-cid'));
-    });
-    grid.addEventListener('click',function(e){
-      var b=e.target.closest('.cat-tile'); if(!b) return;
-      var cid=b.getAttribute('data-cid');
-      renderFlyTools(cid);
-      if(cid==='all'){
-        var sec=document.getElementById('allToolsSec');
-        if(sec){ closeFly(true); sec.scrollIntoView({behavior:'smooth'}); }
-      }
-    });
     list.addEventListener('click',function(e){
       var tb=e.target.closest('[data-pick-tool]'); if(!tb) return;
       activateEditorTool(tb.getAttribute('data-pick-tool'));
