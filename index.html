@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
 <link rel="stylesheet" href="wm-theme.css?v=3">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=9">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this PDF editor really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no signup, no watermark on your files and no page limit. Open a PDF, make your changes and save it."}},{"@type":"Question","name":"Are my PDF files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs inside your browser, so your PDF stays on your device. Nothing is sent to us or anyone else, which makes it safe for ID cards, contracts and certificates."}},{"@type":"Question","name":"How do I edit text in an existing PDF?","acceptedAnswer":{"@type":"Answer","text":"Open the PDF, choose the Edit text tool and click the line you want to change. Type the new words and they replace the old ones. It works best on PDFs that contain real text. A scanned PDF is only a picture, so use Add text on top of it instead."}},{"@type":"Question","name":"How do I sign a PDF online?","acceptedAnswer":{"@type":"Answer","text":"Choose the Sign tool, then draw your signature, type it or upload an image of it. Click where it should go on the page, drag to move it and drag the corner to resize it. You can save your signature in the browser to reuse it."}},{"@type":"Question","name":"How do I add a password to a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert, press Password protect and type a password. The file is locked with AES-256 encryption. You can also switch off printing, copying or editing. Keep the password safe, because a lost password cannot be recovered."}},{"@type":"Question","name":"How do I remove a password from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Go to Convert and press Unlock PDF, choose your file and enter its password. When the file opens, press Save PDF. The new copy has no password and no restrictions. This only works if you know the password, as this tool cannot guess or break one."}},{"@type":"Question","name":"How do I add page numbers or a watermark?","acceptedAnswer":{"@type":"Answer","text":"Open Convert and choose Page numbers or Watermark. Pick the style, position and colour, and the editor saves a new copy with the numbers or watermark on every page. A watermark can be text or an image, in the middle or repeated across the page."}},{"@type":"Question","name":"Can I merge, split, reorder, crop and compress PDFs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Merge and Split are in Convert, and you can reorder, rotate, delete and extract pages in the Pages view. Crop pages and Change page size are in Convert too. Compress has a Light mode that keeps text selectable and Strong modes that turn pages into images for a much smaller file."}},{"@type":"Question","name":"Does it work on my phone?","acceptedAnswer":{"@type":"Answer","text":"It opens and works on phones, but the editor is built for a larger screen. For detailed editing like moving text or placing signatures, a laptop or desktop is easier."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to edit a PDF in 4 steps","step":[{"@type":"HowToStep","name":"Open your PDF","text":"Press Open or drag the file onto the page. It stays on your device."},{"@type":"HowToStep","name":"Edit it","text":"Pick a tool on the left: edit text, add text, highlight, draw, shapes, images or your signature."},{"@type":"HowToStep","name":"Organise or convert","text":"Use Pages to reorder or split, and Convert to compress, protect, number or watermark."},{"@type":"HowToStep","name":"Save a new copy","text":"Press Save PDF. You get a new file and your original is never changed."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Editor by WonderMayank","url":"https://pdf.wondermayank.in/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free PDF editor in your browser. Edit text, sign, highlight, fill forms, reorder pages, merge, split, compress, add a password and more. Files never leave your device."}</script>
@@ -239,7 +239,7 @@
           <select id="imgDpi"><option value="96">96 DPI</option><option value="150" selected>150 DPI</option><option value="300">300 DPI</option></select>
           <label class="check"><input type="checkbox" id="imgSelOnly" /> Selected only</label>
         </div>
-        <button class="btn primary" data-action="export-images" data-needs-doc>Export images</button>
+        <button class="btn primary" data-action="export-images" data-needs-doc data-tool-url="pdf-to-jpg.html">Export images</button>
       </div>
       <div class="ccard">
         <div class="cicon blue"><i data-icon="file"></i></div>
@@ -262,7 +262,7 @@
             <option value="high">Extreme · 96 DPI</option>
           </select>
         </div>
-        <button class="btn primary" data-action="compress" data-needs-doc>Compress &amp; save</button>
+        <button class="btn primary" data-action="compress" data-needs-doc data-tool-url="compress-pdf.html">Compress &amp; save</button>
       </div>
       <div class="ccard">
         <div class="cicon violet"><i data-icon="merge"></i></div>
@@ -274,13 +274,13 @@
         <div class="cicon pink"><i data-icon="text"></i></div>
         <h3>PDF to text</h3>
         <p>Pull all the text out of the PDF into a .txt file.</p>
-        <button class="btn primary" data-action="export-text" data-needs-doc>Export text</button>
+        <button class="btn primary" data-action="export-text" data-needs-doc data-tool-url="pdf-to-text.html">Export text</button>
       </div>
       <div class="ccard">
         <div class="cicon violet"><i data-icon="lock"></i></div>
         <h3>Password protect</h3>
         <p>Lock a PDF with a password using AES-256 encryption. You can also stop people from printing, copying or editing it.</p>
-        <button class="btn primary" data-action="protect" data-needs-doc>Add password</button>
+        <button class="btn primary" data-action="protect" data-needs-doc data-tool-url="protect-pdf.html">Add password</button>
       </div>
       <div class="ccard">
         <div class="cicon green"><i data-icon="unlock"></i></div>
@@ -292,33 +292,34 @@
         <div class="cicon blue"><i data-icon="hash"></i></div>
         <h3>Page numbers</h3>
         <p>Stamp numbers on every page. Pick the style, corner, size, colour and which page to start from.</p>
-        <button class="btn primary" data-action="page-numbers" data-needs-doc>Add page numbers</button>
+        <button class="btn primary" data-action="page-numbers" data-needs-doc data-tool-url="add-page-numbers.html">Add page numbers</button>
       </div>
       <div class="ccard">
         <div class="cicon pink"><i data-icon="watermark"></i></div>
         <h3>Watermark</h3>
         <p>Add text like CONFIDENTIAL or your logo across the pages. Place one in the middle or repeat it all over.</p>
-        <button class="btn primary" data-action="watermark" data-needs-doc>Add watermark</button>
+        <button class="btn primary" data-action="watermark" data-needs-doc data-tool-url="watermark-pdf.html">Add watermark</button>
       </div>
       <div class="ccard">
         <div class="cicon yellow"><i data-icon="crop"></i></div>
         <h3>Crop pages</h3>
         <p>Trim white margins or unwanted edges from all pages, or only the ones you selected in the Pages view.</p>
-        <button class="btn primary" data-action="crop" data-needs-doc>Crop pages</button>
+        <button class="btn primary" data-action="crop" data-needs-doc data-tool-url="crop-pdf.html">Crop pages</button>
       </div>
       <div class="ccard">
         <div class="cicon orange"><i data-icon="resize"></i></div>
         <h3>Change page size</h3>
         <p>Fit every page onto A4, A3, A5, Letter or Legal paper, keeping the text sharp.</p>
-        <button class="btn primary" data-action="page-size" data-needs-doc>Change size</button>
+        <button class="btn primary" data-action="page-size" data-needs-doc data-tool-url="resize-pdf.html">Change size</button>
       </div>
       <div class="ccard">
         <div class="cicon yellow"><i data-icon="split"></i></div>
         <h3>Split PDF</h3>
         <p>Save every page as its own PDF, or split by page ranges like <code>1-3, 4-8</code>.</p>
-        <button class="btn primary" data-action="split" data-needs-doc>Split…</button>
+        <button class="btn primary" data-action="split" data-needs-doc data-tool-url="split-pdf.html">Split…</button>
       </div>
     </div>
+    <div class="convert-more" id="convertMoreTools"></div>
   </section>
 
     <div class="statusbar">
@@ -546,7 +547,7 @@
 <script src="fontkit.umd.min.js?v=3"></script>
 <script src="wm-dropdown.js?v=1"></script>
 <script src="wm-shell.js?v=3"></script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 
 <script>
 (function(){
@@ -797,6 +798,21 @@
     });
     if(searchIn) searchIn.addEventListener('input',renderDirectory);
     renderDirectory();
+  }
+
+  /* ---------- CONVERT TAB MORE TOOLS (To PDF & From PDF) ---------- */
+  var convMore=document.getElementById('convertMoreTools');
+  if(convMore){
+    var ch='';
+    CATS.forEach(function(c){
+      if(c.id!=='to-pdf'&&c.id!=='from-pdf') return;
+      ch+='<h4 class="convert-more-h">'+esc(c.label)+'<span>'+c.tools.length+' tools</span></h4><ul class="seo-grid">';
+      c.tools.forEach(function(t){
+        ch+='<li><a href="'+esc(t.s)+'.html"><span class="seo-ico">'+svgTag(pickToolIcon(t.s,c.id))+'</span><b>'+esc(t.n)+'</b><span>'+esc(t.d)+'</span></a></li>';
+      });
+      ch+='</ul>';
+    });
+    convMore.innerHTML=ch;
   }
 })();
 </script>

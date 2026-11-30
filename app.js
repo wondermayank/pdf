@@ -1538,7 +1538,7 @@ function updateButtons() {
   $('[data-action=save]').disabled = !has;
   $('[data-action=undo]').disabled = !S.undo.length;
   $('[data-action=redo]').disabled = !S.redo.length;
-  $$('[data-needs-doc]').forEach((b) => (b.disabled = !has));
+  $$('[data-needs-doc]').forEach((b) => { b.disabled = false; b.classList.toggle('needs-open', !has); });
   document.body.classList.toggle('has-doc', has);
   document.title = (S.dirty ? '• ' : '') + (S.docName ? S.docName + ' — ' : '') + BASE_TITLE;
 }
@@ -1809,9 +1809,19 @@ const actions = {
   'del-sel': () => S.selAnn && removeAnn(S.selAnn.id),
   'dup-sel': duplicateSel,
 };
-document.addEventListener('click', (e) => {
+document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-action]');
-  if (b && !b.disabled && actions[b.dataset.action]) actions[b.dataset.action]();
+  if (b && !b.disabled && actions[b.dataset.action]) {
+    const act = b.dataset.action;
+    if (b.hasAttribute('data-needs-doc') && !S.pages.length) {
+      if (b.dataset.toolUrl) { window.location.href = b.dataset.toolUrl; return; }
+      const f = await io.pickPdfs(false);
+      if (!f.length) return;
+      await openEntries(f);
+      afterOpen();
+    }
+    actions[act]();
+  }
   const t = e.target.closest('.tool');
   if (t) setTool(t.dataset.tool);
   const m = e.target.closest('.mode');
